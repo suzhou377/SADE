@@ -15,8 +15,7 @@ from function import SemanticExplor, LogitExplor, AttnFusionUpDown, SupConLoss, 
 from sade import sade_loss
 from dataset import TinyImageNet200
 parser = argparse.ArgumentParser(description='Adversarial Training')
-parser.add_argument('--train-batch-size', type=int, default=128, metavar='N', help='input batch size for training (default: 128)')
-parser.add_argument('--test-batch-size', type=int, default=100, metavar='N', help='input batch size for testing (default: 128)')
+parser.add_argument('--batch-size', type=int, default=128, metavar='N', help='batch size')
 parser.add_argument('--epochs', type=int, default=120, metavar='N', help='number of epochs to train')
 parser.add_argument('--weight-decay', default=5e-4, type=float, metavar='W')
 parser.add_argument('--lr', type=float, default=0.1, metavar='LR', help='learning rate')
@@ -73,12 +72,8 @@ class Logger(object):
     def log(self, message):
         self.logger.info(message)
 train_transform = transforms.Compose([transforms.RandomCrop(64, padding=4), transforms.RandomHorizontalFlip(), transforms.ToTensor()])
-test_transform = transforms.Compose([transforms.ToTensor()])
 train_set = TinyImageNet200('./tiny-imagenet', train=True, download=False, transform=train_transform)
-test_set = TinyImageNet200('./tiny-imagenet', train=False, download=False, transform=test_transform)
-train_loader = torch.utils.data.DataLoader(train_set, batch_size=args.train_batch_size, shuffle=True, **kwargs)
-test_loader = torch.utils.data.DataLoader(test_set, batch_size=args.test_batch_size, shuffle=False, **kwargs)
-'''define train function'''
+train_loader = torch.utils.data.DataLoader(train_set, batch_size=args.batch_size, shuffle=True, **kwargs)
 def train(args, model, move_average, semantic_explor, logit_explor, fusion_explor, train_loader, optimizer, contrastive, epoch):
     model.train()
     for batch_idx, (data, target, index) in enumerate(train_loader):
