@@ -10,10 +10,10 @@ import torch.optim as optim
 import torch.nn.functional as F
 from torchvision import transforms
 from torch.autograd import Variable
-from model.preact_resnet import PreActResNet18
-from utils.function import SemanticExplor, LogitExplor, AttnFusionUpDown, SupConLoss, EMAModel
+from preact_resnet import PreActResNet18
+from function import SemanticExplor, LogitExplor, AttnFusionUpDown, SupConLoss, EMAModel
 from sade import sade_loss
-from utils.tiny_dataset import TinyImageNet200
+from tiny_dataset import TinyImageNet200
 parser = argparse.ArgumentParser(description='Adversarial Training')
 parser.add_argument('--train-batch-size', type=int, default=128, metavar='N', help='input batch size for training (default: 128)')
 parser.add_argument('--test-batch-size', type=int, default=100, metavar='N', help='input batch size for testing (default: 128)')
