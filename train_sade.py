@@ -16,7 +16,7 @@ from sade import sade_loss
 from dataset import TinyImageNet200
 parser = argparse.ArgumentParser(description='Adversarial Training')
 parser.add_argument('--batch-size', type=int, default=128, metavar='N', help='batch size')
-parser.add_argument('--epochs', type=int, default=120, metavar='N', help='number of epochs to train')
+parser.add_argument('--epochs', type=int, default=110, metavar='N', help='number of epochs to train')
 parser.add_argument('--weight-decay', default=5e-4, type=float, metavar='W')
 parser.add_argument('--lr', type=float, default=0.1, metavar='LR', help='learning rate')
 parser.add_argument('--momentum', type=float, default=0.9, metavar='M', help='SGD momentum')
